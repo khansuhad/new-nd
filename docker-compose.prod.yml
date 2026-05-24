@@ -1,0 +1,13 @@
+# Production overrides — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# - Postgres is NOT exposed to the internet (internal Docker network only)
+# - API is bound to localhost:3001 for nginx reverse proxy
+
+services:
+  db:
+    ports: []
+
+  app:
+    ports:
+      - '127.0.0.1:3001:3000'
